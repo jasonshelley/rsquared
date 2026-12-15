@@ -91,7 +91,33 @@ automated analysis, or rarely manual) and links (depends on, supersedes).
 **Where truths live.** Truths are text, versioned in git. Requirements live in the
 project repository; Rules and Infrastructure live in an estate repository.
 
-**Open:** the standard form for examples (Given/When/Then is rejected as clunky).
+**The form of a truth.** A truth is a plain statement, proven by an example table,
+plus invariants where they apply. (Given/When/Then is deliberately not used.)
+
+> **REQ-ORD-014 v2: Order total includes GST**
+> The checkout total is the sum of line prices plus GST at the current rate.
+>
+> | Cart (ex GST) | GST rate | Total |
+> |---|---|---|
+> | $100.00 | 10% | $110.00 |
+> | $0.00 | 10% | $0.00 |
+> | $33.33 | 10% | $36.66 |
+>
+> **Always:** the total equals the sum of line prices plus GST.
+> **Never:** the total is negative.
+> **Never:** GST is applied more than once to a line.
+
+- **Statement:** one plain sentence. No ceremony.
+- **Example table:** inputs, then the expected result. One row is one case, and
+  maps directly to one row of a parameterised test.
+- **Always / Never:** invariants. Each line is a logical condition about a single
+  instance; the heading supplies the "for every instance". *Always* lists conditions
+  that must be true of every instance; *Never* lists conditions that must be false
+  of every instance. The condition itself never contains "always" or "never",
+  and is written positively, to avoid double negatives. Invariants map to
+  property-based tests.
+- Where behaviour depends on a sequence, the table gains a starting-state column,
+  or the truth becomes a short numbered sequence.
 
 ## 3. Derivation and traceability
 
