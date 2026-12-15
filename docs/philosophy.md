@@ -128,11 +128,16 @@ plus invariants where they apply. (Given/When/Then is deliberately not used.)
   and a version.
 - Each unit declares which requirements it owns, which rules apply to it, and which
   infrastructure contracts and other units it depends on.
-- Each test declares which truth it verifies. A truth with no test is unverified;
-  a test with no truth is suspect.
+- Each test declares which truth it verifies, down to the example row or
+  Always/Never line. A truth with no test is unverified; a test with no truth is
+  suspect.
+- Exceptions and library workarounds are part of the graph too, linked to the rule
+  or library version they depart from, so they are found whenever that rule or
+  library changes.
 - The links form a graph: truths to units to tests, plus units to units. From any
   changed truth, the graph gives the exact set of units to rework and tests to
   re-run.
+- Only accepted truths are built against. Drafts are visible but drive nothing.
 
 ## 4. Units
 
@@ -147,6 +152,13 @@ Units are sized and shaped for **reuse and minimal testing**.
 - Requirements that genuinely span several units (for example an end-to-end
   performance target) are owned and tested at the integration level, not forced
   into one unit.
+
+**Sizing (Open: proposal for discussion).** A unit is the smallest piece that owns
+a coherent set of requirements behind one contract and is worth reusing or testing
+on its own. Signs a unit is too large: a typical change re-tests requirements that
+did not change, or its requirements have different owners or rates of change.
+Signs it is too small: its contract changes whenever a neighbour's does, or it
+cannot be meaningfully tested without its neighbours.
 
 ### Libraries
 
@@ -190,8 +202,9 @@ permanent, in line with the principle of resisting disintegration.
 
 **Open: proposal for discussion.**
 
-1. **Change a truth.** A requirement is added or edited in the project, or a rule or
-   infrastructure contract changes in the estate.
+1. **Change a truth.** A requirement is drafted (often by Claude from conversation)
+   and accepted by its owner, or a rule or infrastructure contract changes in the
+   estate.
 2. **Trace.** Walk the graph to find the affected units, and whether any unit
    contract has to change.
 3. **Rework.** Change unit internals where possible. A contract change widens the
@@ -199,6 +212,8 @@ permanent, in line with the principle of resisting disintegration.
 4. **Re-test.** Run the tests for the changed truths and the affected units only,
    plus integration tests for any cross-unit requirements touched.
 5. **Release.** Everything traced is green, and the truths and code agree.
+6. **Tidy.** Any exceptions or workarounds the change touched are reviewed:
+   expired, folded in, or renewed deliberately.
 
 An estate change (rule or infrastructure) runs the same loop across every project
 that depends on it.
