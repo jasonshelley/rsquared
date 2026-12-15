@@ -62,6 +62,37 @@ accumulate, and an estate full of them has no rules. So:
 - Rules can state their own scope and conditions, so legitimate variation lives
   inside the rule rather than in a pile of exceptions.
 
+### Writing truths
+
+Because nobody reads the code, a truth is the only place a promise can live.
+A good truth is:
+
+1. **Atomic.** One assertion, so it traces to one owner and fails one test.
+2. **Observable.** Stated at a boundary (the system or a unit's contract), never in
+   terms of internals.
+3. **Measurable.** No vague words such as "fast" or "user friendly".
+4. **Proven by examples.** Concrete cases that become tests directly.
+5. **Explicit about what must not happen.** Negative truths are written down,
+   or they are not guaranteed.
+6. **Justified.** It carries its rationale, so exceptions, conflicts and rule
+   reviews can be judged later.
+
+Each truth records: ID, version, status (draft, accepted, retired), owner,
+statement, rationale, scope, examples, verification method (behavioural test,
+automated analysis, or rarely manual) and links (depends on, supersedes).
+
+- **Rules** are universal constraints with a stated scope.
+- **Requirements** say what the project does, for whom, and how well.
+- **Infrastructure** truths are contracts: what is guaranteed, and its limits.
+
+**Defaults and tightening.** A rule may set a default that requirements can
+**tighten but never loosen**. Loosening a rule is an exception.
+
+**Where truths live.** Truths are text, versioned in git. Requirements live in the
+project repository; Rules and Infrastructure live in an estate repository.
+
+**Open:** the standard form for examples (Given/When/Then is rejected as clunky).
+
 ## 3. Derivation and traceability
 
 **Open: proposal for discussion.**
