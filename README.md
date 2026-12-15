@@ -17,3 +17,4 @@ Early planning. The core philosophy is in [`docs/philosophy.md`](docs/philosophy
 | Path    | Purpose                                  |
 |---------|------------------------------------------|
 | `docs/` | Framework plan, concepts and design notes |
+| `estate/` | Draft estate Rules and Infrastructure, until an estate repository is needed |

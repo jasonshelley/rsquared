@@ -77,8 +77,9 @@ A good truth is:
    reviews can be judged later.
 
 Each truth records: ID, version, status (draft, accepted, retired), owner,
-statement, rationale, scope, examples, verification method (behavioural test,
-automated analysis, or rarely manual) and links (depends on, supersedes).
+statement, rationale, scope, examples, accepted limits, verification method
+(behavioural test, bench test, automated analysis, or rarely manual) and links
+(depends on, supersedes).
 
 - **Rules** are universal constraints with a stated scope.
 - **Requirements** say what the project does, for whom, and how well.
@@ -118,6 +119,23 @@ plus invariants where they apply. (Given/When/Then is deliberately not used.)
   property-based tests.
 - Where behaviour depends on a sequence, the table gains a starting-state column,
   or the truth becomes a short numbered sequence.
+- An example's input can be a file, such as a recorded log. Ideally the table
+  itself is machine-readable data that the tests read, so the truth's table
+  and the test's cases can't drift apart.
+- **Accepted limits:** imperfections the owner has agreed to live with, written
+  down so they are judged once and not reported as defects again.
+
+**Accuracy and agreement.** Two kinds of truth are worth keeping apart:
+
+- An **accuracy** truth compares the system with the real world, so it has a
+  tolerance ("within 5% of the true distance").
+- An **agreement** truth compares implementations with each other, so it is
+  exact ("the logger and the app give the same distance to the metre").
+
+A test asserts one kind or the other, so that a failure points at one truth.
+
+**Terms.** Truths in one area often share words ("segment", "anchor"). Each set
+of truths defines its terms once, in one place, and the truths use them.
 
 ## 3. Derivation and traceability
 
@@ -144,6 +162,11 @@ Units are sized and shaped for **reuse and minimal testing**.
 
 - A unit owns a cohesive set of requirements. Ideally each requirement is owned by
   one unit, which keeps tracing simple.
+- **Shared truths.** Sometimes the same behaviour must exist in several units,
+  often in different languages (firmware, phone app, a reference
+  implementation). The truth is written once, with one example table, and every
+  implementing unit is tested against that same table. An agreement truth then
+  requires the implementations to match each other.
 - Dependencies between units are explicit, forming a graph.
 - Contracts are designed first and change rarely; internals change freely.
 - Requirements that genuinely span several units (for example an end-to-end
@@ -194,6 +217,25 @@ permanent, in line with the principle of resisting disintegration.
   behaviour that spans units.
 - When something changes, re-test the changed unit, plus any unit whose dependency
   contracts changed. Units whose contracts are untouched are not re-tested.
+
+### Devices and the bench
+
+Some software runs on devices that work on their own, away from any computer:
+firmware, a phone app. Much of their behaviour only shows on the real device.
+R2 handles this through both estate truths:
+
+- **A rule** requires every device to offer a test interface over USB: identify
+  the build, inspect its state, read what it stored, capture its screen and
+  restart it, using the same build that is released.
+- **Infrastructure** provides the **test bench**: the PC, cables and tools
+  that drive those interfaces, with a contract saying what a test can and can't
+  do.
+
+A truth checked this way is verified by a **bench test**: automated and
+repeatable, but needing the device plugged in. Manual checks are the last
+resort. When a truth can only be checked by hand, that is a request to the
+estate to extend the bench (for example, to inject button presses), not a
+reason to accept a manual check for ever.
 
 ## 6. The iteration loop
 
@@ -261,3 +303,7 @@ not a truth until the owning person has reviewed and accepted it.
 - **Contract:** a unit's interface and the guarantees it makes.
 - **Exception:** a recorded, time-boxed permission for a project to depart from a rule.
 - **Library workaround:** a recorded, traceable fix made in a project for a problem in a library, removed when the library is updated.
+- **Shared truth:** one truth implemented by several units, all tested against the same examples.
+- **Accuracy truth / agreement truth:** a truth judged against the real world with a tolerance, or between implementations exactly.
+- **Accepted limit:** an imperfection the truth's owner has agreed to, recorded with the truth.
+- **Test bench:** estate infrastructure that drives devices over USB for bench tests.
