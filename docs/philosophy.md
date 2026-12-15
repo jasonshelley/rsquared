@@ -1,6 +1,7 @@
 # The R2 philosophy (draft)
 
-> Status: early draft, under discussion. Sections marked **Open** are not agreed yet.
+> Status: living draft. R2 is built as we go, so this document evolves with use.
+> Sections marked **Open** are not agreed yet.
 
 R2 is a way of developing software with Claude. It aims for a cohesive end
 product that can be tested easily and repeatably, and for rapid iteration.
@@ -146,7 +147,40 @@ that depends on it.
 
 ## 7. Roles
 
-_To be written: what people own, what Claude derives, and where people review._
+People decide; Claude derives. Human attention goes to the truths and to whether
+the tests genuinely assert them, not to reading code.
+
+**Estate owner** (architecture or platform)
+- Authors and versions the Rules and the Infrastructure contracts.
+- Owns shared libraries and schedules library changes.
+- Approves exceptions, runs rule reviews, and handles infrastructure requests.
+
+**Project owner**
+- Authors the Requirements and sets priorities.
+- Approves changes to unit contracts within the project.
+- Requests exceptions and infrastructure from the estate.
+
+**Claude**
+- Derives everything else: unit design and contracts (as proposals), code, tests,
+  trace links and docs.
+- Runs the iteration loop: traces a change, reports its blast radius, reworks and
+  re-tests.
+- Polices integrity: flags code without a truth, truths without tests, conflicts
+  between requirements and rules, and stale exceptions or workarounds.
+- Drafts exception and workaround records.
+- Never changes a truth on its own. It may propose; only a person accepts.
+
+**Where people review**, most scrutiny first:
+1. Changes to truths.
+2. Contract and library changes.
+3. Exceptions and workarounds.
+4. That each test genuinely asserts its truth.
+
+Unit internals are not reviewed by people (see principle 7).
+
+**Open:** whether estate and project owner hats stay separate when one person
+wears both; whether Claude may draft requirements from conversation for a person
+to accept.
 
 ## 8. Glossary
 
