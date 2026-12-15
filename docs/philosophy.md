@@ -73,18 +73,38 @@ accumulate, and an estate full of them has no rules. So:
 ## 4. Units
 
 A unit is a **module**: a cohesive piece of software behind a stable interface
-(its contract).
+(its contract). It lives either inside an application or in a shared library.
+Units are sized and shaped for **reuse and minimal testing**.
 
 - A unit owns a cohesive set of requirements. Ideally each requirement is owned by
   one unit, which keeps tracing simple.
 - Dependencies between units are explicit, forming a graph.
 - Contracts are designed first and change rarely; internals change freely.
-
 - Requirements that genuinely span several units (for example an end-to-end
   performance target) are owned and tested at the integration level, not forced
   into one unit.
 
-**Open:** sizing heuristics for units.
+### Libraries
+
+Library units are reused across projects, so a change to one ripples to every
+consumer. Library changes are therefore considered carefully and happen
+deliberately, which introduces planned lulls in development rather than constant
+churn.
+
+When a project hits a problem in a library, the first move is to **fix it in the
+project**, not in the library. That local fix is a **library workaround**, handled
+like a rule exception:
+
+- It is recorded and traced to the library and version it works around, so it
+  can always be found.
+- When the library is next updated, every workaround against it is found through
+  the trace, the fix is folded into the library where it belongs, and the local
+  workarounds are removed.
+- Repeated workarounds against the same library are a signal to schedule a
+  library change.
+
+This keeps development moving without letting local fixes quietly become
+permanent, in line with the principle of resisting disintegration.
 
 ## 5. Verification
 
@@ -121,3 +141,4 @@ _To be written: what people own, what Claude derives, and where people review._
 - **Unit:** a module behind a stable contract.
 - **Contract:** a unit's interface and the guarantees it makes.
 - **Exception:** a recorded, time-boxed permission for a project to depart from a rule.
+- **Library workaround:** a recorded, traceable fix made in a project for a problem in a library, removed when the library is updated.
