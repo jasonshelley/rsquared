@@ -25,7 +25,12 @@ product that can be tested easily and repeatably, and for rapid iteration.
 |---|---|---|---|
 | **Rules** | Estate-wide, outside any one project | How anything in the estate must behave (security, logging, accessibility, conventions) | The estate |
 | **Requirements** | One project | What this project does, for whom, and how well | The project |
-| **Infrastructure** | **Open:** estate, project, or both | What the software runs on and the contracts it provides | **Open** |
+| **Infrastructure** | Estate-wide | What the software runs on and the contracts it provides | The estate |
+
+Rules and Infrastructure both belong to the estate; Requirements belong to the
+project. A project consumes infrastructure through its contracts. When a project
+needs something the estate does not yet provide, that need is stated as a
+requirement on the estate's infrastructure, not built privately by the project.
 
 Other design decisions (for example a choice of library or pattern) are **derived**:
 recorded, and traced back to the truths that justify them, but not truths themselves.
