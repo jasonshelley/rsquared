@@ -113,7 +113,8 @@ plus invariants where they apply. (Given/When/Then is deliberately not used.)
 - **Always / Never:** invariants. Each line is a logical condition about a single
   instance; the heading supplies the "for every instance". *Always* lists conditions
   that must be true of every instance; *Never* lists conditions that must be false
-  of every instance. The condition itself never contains "always" or "never",
+  of every instance. Read each line in long form to check it: "It should
+  *always* / *never* be the case that <condition>." The condition itself never contains "always" or "never",
   and is written positively, to avoid double negatives. Invariants map to
   property-based tests.
 - Where behaviour depends on a sequence, the table gains a starting-state column,
