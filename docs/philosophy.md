@@ -21,6 +21,9 @@ product that can be tested easily and repeatably, and for rapid iteration.
 
 ## 2. Sources of truth
 
+The name stays R2: Rules and Requirements are the two Rs. Infrastructure is a
+third, supporting truth owned by the estate.
+
 | Truth | Scope | Says | Owned by |
 |---|---|---|---|
 | **Rules** | Estate-wide, outside any one project | How anything in the estate must behave (security, logging, accessibility, conventions) | The estate |
@@ -35,10 +38,10 @@ requirement on the estate's infrastructure, not built privately by the project.
 Other design decisions (for example a choice of library or pattern) are **derived**:
 recorded, and traced back to the truths that justify them, but not truths themselves.
 
-### Precedence and exceptions (Open)
+### Precedence and exceptions
 
 A rule change ripples across the estate; an exception does not. But exceptions
-accumulate, and an estate full of them has no rules. Proposed position:
+accumulate, and an estate full of them has no rules. So:
 
 - Rules win over requirements by default.
 - An exception is allowed but deliberately costly: recorded, owned, justified,
@@ -63,8 +66,11 @@ A unit is a **module**: a cohesive piece of software behind a stable interface
 - Dependencies between units are explicit, forming a graph.
 - Contracts are designed first and change rarely; internals change freely.
 
-**Open:** sizing heuristics; how requirements that span several units are owned
-and tested.
+- Requirements that genuinely span several units (for example an end-to-end
+  performance target) are owned and tested at the integration level, not forced
+  into one unit.
+
+**Open:** sizing heuristics for units.
 
 ## 5. Verification
 
