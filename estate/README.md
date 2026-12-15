@@ -23,7 +23,7 @@ estate owner. Requirements live in each project's own repository, under
 
 | ID | Title | Status |
 |---|---|---|
-| [INFRA-BENCH-001](infrastructure/INFRA-BENCH-001.md) | The USB test bench | Draft |
+| [INFRA-BENCH-001](infrastructure/INFRA-BENCH-001.md) | The USB test bench (tools in [bench/](bench/)) | Draft |
 
 ## Candidate rules not yet drafted
 

@@ -25,8 +25,8 @@ rather than building its own.
 |---|---|
 | The PC | Windows, with PlatformIO's Python (and pyserial), Flutter and adb |
 | Logger connection | Found by its Espressif USB ID, so a test doesn't depend on the COM port number |
-| Logger console | Send commands and collect replies (`console.py`). Opening the port resets the board; the tool waits for the boot banner's "Ready." before sending |
-| Logger screen | A pixel-exact PNG of the screen, 172 × 320 (`screenshot.py`) |
+| Logger console | Send commands and collect replies (`estate/bench/console.py`). Opening the port resets the board; the tool waits for the boot banner's "Ready." before sending |
+| Logger screen | A pixel-exact PNG of the screen, 172 × 320 (`estate/bench/screenshot.py`) |
 | Long runs | Keep watching output and repeat a command at an interval (`console.py --watch --every`) |
 | Phone connection | adb with USB debugging; install and run the app (`flutter run`) |
 | Both at once | The logger and the phone connected together, so the Bluetooth sync between them can be exercised end to end |
@@ -48,8 +48,9 @@ and the same starting state.
 **Bench self-check:** `console.py status` returns a status block, and
 `screenshot.py` saves a 172 × 320 image, with the logger plugged in.
 
-## Open question
+## Where the tools live
 
-The bench's tools (`console.py`, `screenshot.py`) live in the GPS logger's
-repository today. Under R2 the estate owns them, so they should either move to
-an estate library or be treated as the logger's adapter to a generic bench.
+The bench's tools are estate-owned and live in [`estate/bench/`](../bench/).
+Projects use them; they don't keep their own copies. Until the device-specific
+parts are separated out into per-device profiles (see the bench README), the
+tools only know the GPS logger.
