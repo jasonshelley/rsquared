@@ -178,8 +178,11 @@ the tests genuinely assert them, not to reading code.
 
 Unit internals are not reviewed by people (see principle 7).
 
-**Open:** whether estate and project owner hats stay separate when one person
-wears both; whether Claude may draft requirements from conversation for a person
+The estate owner and project owner are separate roles even when one person holds
+both. Switching hats is deliberate, so that approving your own exception or
+infrastructure request is a conscious estate decision, not a project shortcut.
+
+**Open:** whether Claude may draft requirements from conversation for a person
 to accept.
 
 ## 8. Glossary
