@@ -167,7 +167,8 @@ the tests genuinely assert them, not to reading code.
   re-tests.
 - Polices integrity: flags code without a truth, truths without tests, conflicts
   between requirements and rules, and stale exceptions or workarounds.
-- Drafts exception and workaround records.
+- Drafts requirements from conversation, and exception and workaround records,
+  for people to review and accept.
 - Never changes a truth on its own. It may propose; only a person accepts.
 
 **Where people review**, most scrutiny first:
@@ -182,8 +183,8 @@ The estate owner and project owner are separate roles even when one person holds
 both. Switching hats is deliberate, so that approving your own exception or
 infrastructure request is a conscious estate decision, not a project shortcut.
 
-**Open:** whether Claude may draft requirements from conversation for a person
-to accept.
+Claude may draft requirements (and proposed rules) from conversation. A draft is
+not a truth until the owning person has reviewed and accepted it.
 
 ## 8. Glossary
 
