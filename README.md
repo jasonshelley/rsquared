@@ -1,0 +1,19 @@
+# R2 (R squared)
+
+R2 is a software design framework built on two Rs:
+
+- **Rules**: the constraints, principles and policies a system must always respect.
+- **Requirements**: what the system must do, for whom, and how well.
+
+R2 treats these two as first-class, traceable artifacts that drive design decisions,
+so every part of a design can be traced back to the rules and requirements behind it.
+
+## Status
+
+Early planning. The framework plan will live in [`docs/`](docs/).
+
+## Repository layout
+
+| Path    | Purpose                                  |
+|---------|------------------------------------------|
+| `docs/` | Framework plan, concepts and design notes |
