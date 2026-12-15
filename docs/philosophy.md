@@ -18,6 +18,10 @@ product that can be tested easily and repeatably, and for rapid iteration.
    units it touches, then reworking and re-testing only those.
 5. **Minimum rework, minimum re-testing.** Work is built in units with stable
    contracts, so a change has a small, computable blast radius.
+6. **Resist disintegration.** Systems rarely fail all at once; they decay through
+   private workarounds, one-off exceptions and local infrastructure. R2 routes every
+   such pressure back to the estate (a rule review, an infrastructure request)
+   rather than letting projects drift apart quietly.
 
 ## 2. Sources of truth
 
@@ -33,7 +37,8 @@ third, supporting truth owned by the estate.
 Rules and Infrastructure both belong to the estate; Requirements belong to the
 project. A project consumes infrastructure through its contracts. When a project
 needs something the estate does not yet provide, that need is stated as a
-requirement on the estate's infrastructure, not built privately by the project.
+request to the estate, not built privately by the project. This is deliberate:
+it prevents the slow disintegration of the system.
 
 Other design decisions (for example a choice of library or pattern) are **derived**:
 recorded, and traced back to the truths that justify them, but not truths themselves.
@@ -53,8 +58,17 @@ accumulate, and an estate full of them has no rules. So:
 
 ## 3. Derivation and traceability
 
-_To be written: how each artifact links back to the truths, and how a change to a
-truth finds everything affected._
+**Open: proposal for discussion.**
+
+- Every rule, requirement and infrastructure contract has a stable identifier
+  and a version.
+- Each unit declares which requirements it owns, which rules apply to it, and which
+  infrastructure contracts and other units it depends on.
+- Each test declares which truth it verifies. A truth with no test is unverified;
+  a test with no truth is suspect.
+- The links form a graph: truths to units to tests, plus units to units. From any
+  changed truth, the graph gives the exact set of units to rework and tests to
+  re-run.
 
 ## 4. Units
 
@@ -82,7 +96,20 @@ A unit is a **module**: a cohesive piece of software behind a stable interface
 
 ## 6. The iteration loop
 
-_To be written: truth changes, trace, rework, re-test, release._
+**Open: proposal for discussion.**
+
+1. **Change a truth.** A requirement is added or edited in the project, or a rule or
+   infrastructure contract changes in the estate.
+2. **Trace.** Walk the graph to find the affected units, and whether any unit
+   contract has to change.
+3. **Rework.** Change unit internals where possible. A contract change widens the
+   blast radius to dependants, so it is a deliberate, visible decision.
+4. **Re-test.** Run the tests for the changed truths and the affected units only,
+   plus integration tests for any cross-unit requirements touched.
+5. **Release.** Everything traced is green, and the truths and code agree.
+
+An estate change (rule or infrastructure) runs the same loop across every project
+that depends on it.
 
 ## 7. Roles
 
