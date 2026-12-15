@@ -10,7 +10,7 @@ so every part of a design can be traced back to the rules and requirements behin
 
 ## Status
 
-Early planning. The framework plan will live in [`docs/`](docs/).
+Early planning. The core philosophy is in [`docs/philosophy.md`](docs/philosophy.md).
 
 ## Repository layout
 

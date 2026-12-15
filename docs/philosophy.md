@@ -1,7 +1,6 @@
-# The R2 philosophy (draft)
+# The R2 philosophy
 
 > Status: living draft. R2 is built as we go, so this document evolves with use.
-> Sections marked **Open** are not agreed yet.
 
 R2 is a way of developing software with Claude. It aims for a cohesive end
 product that can be tested easily and repeatably, and for rapid iteration.
@@ -122,8 +121,6 @@ plus invariants where they apply. (Given/When/Then is deliberately not used.)
 
 ## 3. Derivation and traceability
 
-**Open: proposal for discussion.**
-
 - Every rule, requirement and infrastructure contract has a stable identifier
   and a version.
 - Each unit declares which requirements it owns, which rules apply to it, and which
@@ -153,7 +150,7 @@ Units are sized and shaped for **reuse and minimal testing**.
   performance target) are owned and tested at the integration level, not forced
   into one unit.
 
-**Sizing (Open: proposal for discussion).** A unit is the smallest piece that owns
+**Sizing.** A unit is the smallest piece that owns
 a coherent set of requirements behind one contract and is worth reusing or testing
 on its own. Signs a unit is too large: a typical change re-tests requirements that
 did not change, or its requirements have different owners or rates of change.
@@ -199,8 +196,6 @@ permanent, in line with the principle of resisting disintegration.
   contracts changed. Units whose contracts are untouched are not re-tested.
 
 ## 6. The iteration loop
-
-**Open: proposal for discussion.**
 
 1. **Change a truth.** A requirement is drafted (often by Claude from conversation)
    and accepted by its owner, or a rule or infrastructure contract changes in the
