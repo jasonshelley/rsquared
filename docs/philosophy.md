@@ -22,6 +22,11 @@ product that can be tested easily and repeatably, and for rapid iteration.
    private workarounds, one-off exceptions and local infrastructure. R2 routes every
    such pressure back to the estate (a rule review, an infrastructure request)
    rather than letting projects drift apart quietly.
+7. **Code is an intermediate form.** Nobody runs the code they write: C# becomes
+   bytecode, bytecode becomes machine code. Source code is one more translation
+   step between the truths and the running system. The behaviour of the system is
+   asserted by testing against the truths, not by reading internals. What is not
+   asserted is not guaranteed.
 
 ## 2. Sources of truth
 
@@ -108,7 +113,15 @@ permanent, in line with the principle of resisting disintegration.
 
 ## 5. Verification
 
+- Verification targets observable behaviour against the truths. Internals are not
+  reviewed by people.
 - Rules produce estate-wide checks, written once and reused in every project.
+  Some rules (for example security) are checked by automated analysis of the code
+  rather than by behaviour alone; that is still a machine check, not human review.
+- Because internals are not read, the tests carry the guarantee. Tests are derived
+  from the truths independently of the implementation, and their strength is
+  itself checked (for example by mutation testing), so that code and tests cannot
+  quietly agree on the same mistake.
 - Requirements produce unit tests against each unit's contract, plus tests for
   behaviour that spans units.
 - When something changes, re-test the changed unit, plus any unit whose dependency
